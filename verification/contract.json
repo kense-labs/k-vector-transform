@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K 二维仿射矩阵(3x2 定点千分比)点变换器，计算行列式并按要求拒绝奇异不可逆退化矩阵。",
+  "domain": "矩阵行列式(奇异/非奇异)、可逆约束标志与平移输入共 24 组仿射变换验证。",
+  "mutant": [
+    "    if req.require_invertible && det == 0 {",
+    "    if req.require_invertible && det < 0 {"
+  ]
+}
