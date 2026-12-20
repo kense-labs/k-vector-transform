@@ -1,4 +1,4 @@
-namespace core;
+namespace vector_transform_core;
 
 import std;
 
