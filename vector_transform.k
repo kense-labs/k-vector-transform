@@ -21,13 +21,13 @@ struct Point2D {
     det: i64  = 0,
 }
 
-fn transform_diagnostic(rc: i64) -> const u8[:] {
+inline fn transform_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "singular_affine_matrix"; }
     return "unknown_error";
 }
 
-fn transform_point(req: Affine2D&, px: i64, py: i64) -> Point2D {
+inline fn transform_point(req: Affine2D&, px: i64, py: i64) -> Point2D {
     let det = vector_transform_core::det_milli2(req.a, req.b, req.c, req.d);
     if req.require_invertible && det == 0 {
         return Point2D { ok: false, rc: 1, .. };
